@@ -1,0 +1,64 @@
+Going through Shurin et al 2004.
+
+#### From abstract
+They found that abiotic heterogeneity due to spatial variation in resource supply ratios generate local-scale alternative stable equilibria and ensures regional coexistence with sufficiently broad environmental gradients.
+
+But biotically generated heterogeneity by habitat modification that favors further invasion by conspecifics results in regional exclusion of one species at equilibrium.
+
+My goal is:
+To show that biotically generated heterogeneity can in fact support regional coexistence through *local-scale bistable equilibria*. The difference is that the *endogenous feedbacks help both species*.
+
+Can I modify their models?
+
+**Simple model of two species engaged in pre-emptive competition**\
+$$\frac{dP_i}{dt} = c_iP_i\left( 1- P_i-P-j \right) - eP_i$$
+
+$P_i$ is the fraction of patches occupied by species $i$
+$c_i$ is the species-specific colonization rate
+$e_i$ is the species-specific extinction rate
+
+Pre-emptive competitive in a spatially homogenous environment prevents regional coexistence of multiple species.
+**The isoclines if $i$ are**\
+$$P_i = 1-P_j-\frac{e_i}{c_i}$$
+
+The isoclines are parallel and the lower value of $\frac{e_i}{c_i}$ excludes the other (lower extinction and/or higher colonization). This winning species reduces the availability of patches to the lower level. No spatial niche partitioning.
+
+**Metapopulatioin with biotically generated heterogeneity**
+Several proposed cases of alternative stable equilibria (ASE) involve positive feedbacks where species modify the environment in ways that favor conspecifics. For example, litter of \emph{Poa annua} suppresses invasion by other species and allows regrowth of \emph{Poa} in previously occupied site (Bergelson 1990). 
+
+If species compete for heterogenous resources, the resource level in a patch may recover slowly following extinction of a resident species. A recently vacated patch may be uninvasible if the previous occupant reduced resource levels below what is required for invasion by another species. Thus, species may alter the local environment in ways that favor later colonization by conspecifics.
+
+This assumes a species stays in a patch until it reduces resources but also modifies it so that when resources regenerate only the same species can come back..
+
+In my case, the species wont be there long enough to reduce resources to be so low. And the modification actually encourages the other to come in.
+
+Latency period = a species becomes extinct but the empty patch can only be invaded by conspecifics.
+
+Five patch types (empty(1), occupied(2), and latent(2)):
+- 1. Empty
+- 2. Occupied by $i$
+- 3. Occupied by $j$
+- 4. Previously occupied by $i$
+- 5. Previously occupied by $j$
+
+**Metapopulatioin with biotically generated heterogeneity**\
+$$\frac{dP_i}{dt} = c_iP_i\left( 1- P_i-P_j-L_j \right) - eP_i$$\
+$$\frac{dL_i}{dt} = e_iP_i-L_i\left(r_i+ c_i \right)$$
+
+$P_i$ fraction of patches occupied by species $i$
+$L_i$ fraction of latent patches from which species $i$ has recently become extinct and are only invasible by its conspecifics
+$r$ recovery rate of latent patches; when a patch "recovers" it becomes invasible by either species
+
+To modify this I need to think about what patches are available for each of my species to invade
+- is $e_i$ same as dispersal? or rather regional extinction
+mh: empty, and latent patches of av
+-if include negative psf, cannot invade its own latent patches
+$$c_iP_i(1-P_i-P_j-L_i) - e_iP_i$$
+
+av: empty, and latent patches of mh
+-can it invade its own latent patches? 
+-I think I might need different colonization rates for different types of patches
+-because av particularly loves latent patches of mh
+-$(1-P_i-P_j-L_j-L_i)$ is only empty patches so $c_iP_i(1-P_i-P_j-L_j-L_i)$ is colonization of $i$ into empty patches
+
+$$c_jP_j(1-P_i-P_j-L_j) - e_jP_j$$
