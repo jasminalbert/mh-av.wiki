@@ -43,11 +43,13 @@ Five patch types (empty(1), occupied(2), and latent(2)):
 
 **Metapopulatioin with biotically generated heterogeneity**\
 $$\frac{dP_i}{dt} = c_iP_i\left( 1- P_i-P_j-L_j \right) - eP_i$$\
-$$\frac{dL_i}{dt} = e_iP_i-L_i\left(r_i+ c_i \right)$$
+$$\frac{dL_i}{dt} = e_iP_i-L_i\left(r_i+ c_iP_i \right)$$
 
 $P_i$ fraction of patches occupied by species $i$
 $L_i$ fraction of latent patches from which species $i$ has recently become extinct and are only invasible by its conspecifics
 $r$ recovery rate of latent patches; when a patch "recovers" it becomes invasible by either species
+
+Patches leave the latent state when they have recovered, $-r_iL_i$, or when conspecifics re-colonize it, $-c_iL_i$.
 
 To modify this I need to think about what patches are available for each of my species to invade
 - is $e_i$ same as dispersal? or rather regional extinction
@@ -62,3 +64,17 @@ av: empty, and latent patches of mh
 -$(1-P_i-P_j-L_j-L_i)$ is only empty patches so $c_iP_i(1-P_i-P_j-L_j-L_i)$ is colonization of $i$ into empty patches
 
 $$c_jP_j(1-P_i-P_j-L_j) - e_jP_j$$
+
+**My version of the model**\
+$$\frac{dP_i}{dt} = c_iP_i\left( 1- P_i-P_j-L_i \right) - eP_i$$\
+$$\frac{dL_i}{dt} = e_iP_i-L_i\left(r_i+ c_jP_j \right)$$
+
+Patches leave the latent state when they have recovered, $-r_iL_i$, or when the other species colonizes it, $-c_jP_jL_i$.
+
+**Coexistence criteria**
+-species $j$ can invade when species $i$ is at equilibrium abundance
+-provided the dominant eigenvalue of the Jacobian matrix evaluated at the edge equilibrium (i.e., with $P_j =0$ and $L_j=0$,$L_{i*}$,$P_{i*}$ set at the single-species equilibrium) is positive. This gives:
+
+
+
+
