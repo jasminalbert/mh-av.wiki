@@ -73,7 +73,10 @@ Patches leave the latent state when they have recovered, $-r_iL_i$, or when the 
 
 **Coexistence criteria**
 -species $j$ can invade when species $i$ is at equilibrium abundance
--provided the dominant eigenvalue of the Jacobian matrix evaluated at the edge equilibrium (i.e., with $P_j =0$ and $L_j=0$,$L_{i*}$,$P_{i*}$ set at the single-species equilibrium) is positive. This gives:
+-provided the dominant eigenvalue of the Jacobian matrix evaluated at the edge equilibrium (i.e., with $P_j =0$ and $L_j=0$,$L_{i*}$,$P_{i*}$ set at the single-species equilibrium) is positive. This gives:\
+$$\frac{r_i\left(c_je_i-c_ie_j\right) + c_ie_i\left(e_i - c_i\right)}{c_i\left(c_i+r_i-e_i\right)} < 0.$$
+
+They show that this system is mutually non-invasible.
 
 
 
