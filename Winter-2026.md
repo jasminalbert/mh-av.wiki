@@ -79,5 +79,14 @@ $$\frac{r_i\left(c_je_i-c_ie_j\right) + c_ie_i\left(e_i - c_i\right)}{c_i\left(c
 They show that this system is mutually non-invasible.
 
 
+### Spatial modification
+- neighbors are subsetted matrix from grid [i-1:i+1, j-1:j+1]
+- - no wrapping in edge cases
+
+##### colonization probability (patch level)
+$p_i = 1 - exp(-c_i * P_i_local)$
+
+comes from assuming *Poisson arrival of propagules*
+$p_i = 1 - e^{-\lambda_i}$ with $\lambda_i = c_i P_{i,local}$
 
 
