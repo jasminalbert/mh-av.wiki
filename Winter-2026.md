@@ -80,13 +80,32 @@ They show that this system is mutually non-invasible.
 
 
 ### Spatial modification
+- spatial lattice
+- discrete time
+- stochastic
+- converts rate to probability
 - neighbors are subsetted matrix from grid [i-1:i+1, j-1:j+1]
 - - no wrapping in edge cases
 
 ##### colonization probability (patch level)
-$p_i = 1 - exp(-c_i * P_i_local)$
+$p_i = 1 - \exp{-c_i * P_{i,local}}$
 
 comes from assuming *Poisson arrival of propagules*
 $p_i = 1 - e^{-\lambda_i}$ with $\lambda_i = c_i P_{i,local}$
 
+Why $\exp{-\lambda}$?
 
+Assumption: Colonization events arrive at a patch as a poisson process with rate:
+$\lambda = c_i P_{i,local}$
+Poisson fact
+Probability of zero arrivals in time $\Delta t$:
+$P(0) = \exp{-\lambda\Delta t}$ *This is the definition of Poisson Probability Mass Function (PMF)
+So probability of at least one arrival:
+$p = 1-\exp{-\lambda\Delta t}$
+At least one is enough because colonization is a binary state, so we collapse "$leq$ 1 arrival into a Bernoulli event. 
+
+#### Time step size to match ODE
+- $\Delta t = 0.05-0.1$, so that
+- Multiple events per patch per step are rare
+- Discrete time probabilities approximate continuous time rates
+- Lattice converges to ODE in the well-mixed limit
