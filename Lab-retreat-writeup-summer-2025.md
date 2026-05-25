@@ -1,0 +1,1 @@
+$N_{i,t+1} = N_{i,t} \cdot \lambda_i \cdot \left(1 - N_{i,t} - \beta_{ij} \cdot N_{j,t} \right)$
