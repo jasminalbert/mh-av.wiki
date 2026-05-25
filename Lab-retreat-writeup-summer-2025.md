@@ -40,7 +40,7 @@ $\sum_{d \in \mathcal{N}(o)} p_{o \to d} = 1$
 for each origin $o$.
 
 
-\paragraph{3. Biased diffusion update}
+### 3. Biased diffusion update
 The biased diffusion step for species $i$ is:
 
 $N_i(x, t+1) = (1 - D_i) \, N_i(x, t) 
