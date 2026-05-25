@@ -55,7 +55,7 @@ English explanation:
 For each patch $x$, there are neighbors $o$, that are the *origin* of inflow to $x$. 
 The inflow to $x$ is, for each possible neighboring origin
 $o$, the population density of $o$ weighted by the 
-environmental attraction of $x$ ($\exp(\theta E(x))$) that is 
+environmental attraction of $x$ ( $\exp(\theta E(x))$ ) that is 
 scaled by the environmental attraction of the neighbors of 
 $o$. Note that when $\theta=0$, $p$ is uniform across neighbors and dispersal is unbiased.
 
