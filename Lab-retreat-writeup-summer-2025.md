@@ -43,23 +43,19 @@ for each origin $o$.
 ### 3. Biased diffusion update
 The biased diffusion step for species $i$ is:
 
-$N_i(x, t+1) = (1 - D_i) \, N_i(x, t) 
-+ D_i \sum_{o \in \mathcal{N}(x)} N_i(o, t) \, p_{o \to x}.$
+$N_i(x, t+1) = (1 - D_i) \, N_i(x, t) + D_i \sum_{o \in \mathcal{N}(x)} N_i(o, t) \, p_{o \to x}.$
 
 
 Substituting $p_{o \to x}$:
 
-$N_i(x, t+1) = (1 - D_i) \, N_i(x, t) 
-+ D_i \sum_{o \in \mathcal{N}(x)} 
-\frac{N_i(o, t) \, \exp\big( \theta E(x) \big)}
-{\sum\limits_{y \in \mathcal{N}(o)} \exp\big( \theta E(y) \big)}.$
+$N_i(x, t+1) = (1 - D_i)N_i(x, t) + D_i \sum_{o \in \mathcal{N}(x)} \frac{N_i(o, t) \, \exp\big( \theta E(x) \big)}{\sum\limits_{y \in \mathcal{N}(o)} \exp\big( \theta E(y) \big)}.$
 
 English explanation:
 
-For each patch $x$, there are neighbors $o$, that are the \emph{origin} of inflow to $x$. 
+For each patch $x$, there are neighbors $o$, that are the *origin* of inflow to $x$. 
 The inflow to $x$ is, for each possible neighboring origin
 $o$, the population density of $o$ weighted by the 
-environmental attraction of $x$ [$\exp(\theta E(x))$] that is 
+environmental attraction of $x$ ($\exp(\theta E(x))$) that is 
 scaled by the environmental attraction of the neighbors of 
 $o$. Note that when $\theta=0$, $p$ is uniform across neighbors and dispersal is unbiased.
 
