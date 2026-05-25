@@ -24,7 +24,7 @@ Let:
 ### 1. Destination weights
 For each destination cell $d \in \mathcal{N}(o)$ of origin cell $o$, assign an unnormalized weight:
 
-$w(d) = \exp\big( \theta \, E(d) \big).$
+$w(d) = \exp\big( \theta E(d) \big).$
 
 ### 2. Movement probability
 The probability of moving from origin $o$ to destination $d$ is:
@@ -43,7 +43,7 @@ for each origin $o$.
 ### 3. Biased diffusion update
 The biased diffusion step for species $i$ is:
 
-$N_i(x, t+1) = (1 - D_i) \, N_i(x, t) + D_i \sum_{o \in \mathcal{N}(x)} N_i(o, t) \, p_{o \to x}.$
+$N_i(x, t+1) = (1 - D_i) N_i(x, t) + D_i \sum_{o \in \mathcal{N}(x)} N_i(o, t) p_{o \to x}.$
 
 
 Substituting $p_{o \to x}$:
